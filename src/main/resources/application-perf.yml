@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 50
+
+votacao:
+  # Desabilitado no perfil de performance para nao gerar carga sobre o
+  # servico externo de terceiros (user-info.herokuapp.com) durante os testes
+  # de carga. Veja performance/README.md.
+  associado-validacao:
+    habilitado: false
+
+logging:
+  level:
+    com.tivit.votacao: WARN
+    org.hibernate.SQL: WARN
