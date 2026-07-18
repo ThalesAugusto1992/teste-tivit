@@ -59,9 +59,9 @@ class FluxoVotacaoTest {
         Long pautaId = criarPauta("Distribuicao de sobras");
         Long sessaoId = abrirSessao(pautaId, 300);
 
-        votar(sessaoId, "11111111111", OpcaoVoto.SIM).andExpect(status().isCreated());
-        votar(sessaoId, "22222222222", OpcaoVoto.SIM).andExpect(status().isCreated());
-        votar(sessaoId, "33333333333", OpcaoVoto.NAO).andExpect(status().isCreated());
+        votar(sessaoId, "85417612154", OpcaoVoto.SIM).andExpect(status().isCreated());
+        votar(sessaoId, "18450325862", OpcaoVoto.SIM).andExpect(status().isCreated());
+        votar(sessaoId, "38515618214", OpcaoVoto.NAO).andExpect(status().isCreated());
 
         mockMvc.perform(get("/api/v1/sessoes/{id}/resultado", sessaoId))
                 .andExpect(status().isOk())
@@ -69,7 +69,7 @@ class FluxoVotacaoTest {
                 .andExpect(jsonPath("$.totalVotosSim", org.hamcrest.Matchers.is(2)))
                 .andExpect(jsonPath("$.totalVotosNao", org.hamcrest.Matchers.is(1)));
 
-        votar(sessaoId, "11111111111", OpcaoVoto.NAO).andExpect(status().isConflict());
+        votar(sessaoId, "85417612154", OpcaoVoto.NAO).andExpect(status().isConflict());
 
         sessaoVotacaoService.fecharSessao(sessaoId);
 
@@ -80,7 +80,7 @@ class FluxoVotacaoTest {
                 .andExpect(jsonPath("$.totalVotosNao", org.hamcrest.Matchers.is(1)))
                 .andExpect(jsonPath("$.resultado", org.hamcrest.Matchers.is("APROVADA")));
 
-        votar(sessaoId, "44444444444", OpcaoVoto.SIM).andExpect(status().isUnprocessableEntity());
+        votar(sessaoId, "49512230313", OpcaoVoto.SIM).andExpect(status().isUnprocessableEntity());
     }
 
     @Test
